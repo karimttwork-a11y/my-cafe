@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plumbco Plumbing — Moncton's trusted plumber. 4.9 stars, 119 reviews. Fast response, fair pricing. Call (506) 962-6355.">
+<title>Plumbco Plumbing — Moncton NB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #F7FBFF;
+    --white: #FFFFFF;
+    --surface: #EBF4FD;
+    --dark: #0B1F35;
+    --mid: #1E4D7B;
+    --muted: #5A8AB0;
+    --border: #C5DDEF;
+    --accent: #0E6DB5;
+    --accent-dark: #0A5491;
+    --accent-light: #E0F0FF;
+    --rating: #F5A623;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+  /* EMERGENCY BANNER */
+  .emergency { background: var(--accent); padding: 14px 48px; text-align: center; }
+  .emergency p { font-size: 14px; font-weight: 600; color: #fff; }
+  .emergency a { color: #fff; text-decoration: underline; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 48px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: var(--dark); text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta { background: var(--accent); color: #fff; padding: 10px 22px; font-size: 13px; font-weight: 600; border-radius: 8px; text-decoration: none; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--accent-dark); }
+
+  /* HERO */
+  .hero { padding: 90px 48px 80px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero-left { opacity: 0; animation: fadeUp 0.8s ease forwards 0.1s; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-light); border: 1px solid var(--border); border-radius: 100px; padding: 7px 16px; font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 28px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .stars-sm { color: var(--rating); font-size: 13px; }
+  h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 7vw, 88px); line-height: 0.95; letter-spacing: 2px; margin-bottom: 24px; color: var(--dark); }
+  h1 .highlight { color: var(--accent); display: block; }
+  .hero-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 420px; margin-bottom: 40px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--dark); padding: 14px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1.5px solid var(--border); transition: border-color 0.2s; }
+  .btn-ghost:hover { border-color: var(--accent); }
+
+  /* HERO CARD */
+  .hero-right { opacity: 0; animation: fadeUp 0.8s ease forwards 0.25s; }
+  .hero-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 8px 40px rgba(14,109,181,0.1); }
+  .hero-img-main { height: 300px; overflow: hidden; }
+  .hero-img-main img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s; }
+  .hero-card:hover .hero-img-main img { transform: scale(1.03); }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1.5px solid var(--border); }
+  .stat { padding: 20px; text-align: center; border-right: 1.5px solid var(--border); background: var(--white); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 34px; color: var(--accent); letter-spacing: 1px; }
+  .stat-label { font-size: 11px; color: var(--muted); font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 2px; }
+
+  /* TRUST BAR */
+  .trust-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--white); padding: 20px 48px; display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mid); font-weight: 500; }
+
+  /* SERVICES */
+  #services { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 60px); letter-spacing: 1.5px; color: var(--dark); margin-bottom: 48px; line-height: 1; }
+  h2 span { color: var(--accent); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+  .service-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(14,109,181,0.1); }
+  .service-icon { font-size: 30px; margin-bottom: 16px; }
+  .service-name { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+  .service-desc { font-size: 13px; color: var(--muted); line-height: 1.65; font-weight: 300; }
+
+  /* REVIEWS */
+  .reviews-band { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 48px; }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card { background: var(--white); border: 1.5px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(14,109,181,0.05); }
+  .review-stars { color: var(--rating); font-size: 15px; margin-bottom: 14px; }
+  .review-text { font-size: 13px; color: var(--mid); line-height: 1.75; font-weight: 300; margin-bottom: 18px; font-style: italic; }
+  .review-author { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ABOUT */
+  .about-wrap { max-width: 1200px; margin: 0 auto; padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .about-img { border-radius: 20px; overflow: hidden; height: 460px; background: var(--surface); border: 1.5px solid var(--border); box-shadow: 0 8px 40px rgba(14,109,181,0.08); }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-text p { font-size: 15px; color: var(--mid); line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
+  .about-detail { margin-top: 14px; padding: 14px 18px; background: var(--accent-light); border-radius: 10px; border-left: 3px solid var(--accent); }
+  .about-detail strong { display: block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; font-weight: 700; }
+  .about-detail p { font-size: 14px; color: var(--dark); line-height: 1.5; margin-bottom: 0; }
+
+  /* CTA */
+  .cta-band { background: var(--dark); padding: 72px 48px; text-align: center; }
+  .cta-band h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px,5vw,60px); letter-spacing: 1.5px; color: #fff; margin-bottom: 14px; }
+  .cta-band p { font-size: 16px; color: rgba(255,255,255,0.55); margin-bottom: 36px; font-weight: 300; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .btn-white { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 16px 36px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+  .btn-white:hover { transform: translateY(-2px); background: var(--accent-dark); }
+
+  /* FOOTER */
+  footer { background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 56px 48px 32px; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 28px; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: var(--white); margin-bottom: 12px; }
+  .footer-brand span { color: #60AEFF; }
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.8; font-weight: 300; max-width: 260px; }
+  .footer-col h4 { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #60AEFF; margin-bottom: 20px; font-weight: 600; }
+  .footer-col p, .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,0.55); line-height: 2.2; text-decoration: none; transition: color 0.2s; font-weight: 300; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.2); }
+  .footer-bottom a { color: rgba(255,255,255,0.2); text-decoration: none; margin-left: 20px; transition: color 0.2s; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.5); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; } .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 48px 20px 40px; gap: 40px; }
+    .trust-bar { padding: 20px; gap: 24px; }
+    #services { padding: 60px 20px; } .services-grid { grid-template-columns: 1fr; gap: 16px; }
+    .reviews-band { padding: 60px 20px; } .reviews-grid { grid-template-columns: 1fr; gap: 16px; }
+    .about-wrap { grid-template-columns: 1fr; padding: 60px 20px; gap: 32px; } .about-img { height: 280px; }
+    .cta-band { padding: 60px 20px; }
+    footer { padding: 48px 20px 28px; } .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .emergency { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency">
+  <p>🔧 Plumbing emergency? Available 6am–late — <a href="tel:5069626355">Call (506) 962-6355</a>. Fast response, fair pricing.</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Plumb<span>co</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="tel:5069626355" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="badge"><span class="stars-sm">★★★★★</span> 4.9 Stars · 119 Google Reviews</div>
+    <h1>Moncton's<br><span class="highlight">Trusted</span><br>Plumber</h1>
+    <p class="hero-sub">Fast response, quality work, and fair pricing — every time. Miguel and his team are Moncton's go-to plumbers for residential and commercial jobs.</p>
+    <div class="hero-actions">
+      <a href="tel:5069626355" class="btn-primary">📞 (506) 962-6355</a>
+      <a href="#services" class="btn-ghost">View Services →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-img-main">
+        <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=700&q=80" alt="Plumbco plumber at work in Moncton" loading="eager" onerror="this.style.display='none'">
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+        <div class="stat"><div class="stat-num">119</div><div class="stat-label">Reviews</div></div>
+        <div class="stat"><div class="stat-num">Fast</div><div class="stat-label">Response</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">⚡ Fast Response</div>
+  <div class="trust-item">💰 Fair Pricing</div>
+  <div class="trust-item">🏆 4.9 Stars · 119 Reviews</div>
+  <div class="trust-item">🏠 Residential &amp; Commercial</div>
+  <div class="trust-item">✅ Licensed &amp; Insured</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-label">What We Do</div>
+    <h2>Every <span>Plumbing</span><br>Job Covered</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🚿</div>
+      <div class="service-name">Pipe Repairs &amp; Replacement</div>
+      <div class="service-desc">Burst pipes, frozen pipes, leaks — we find the problem fast and fix it right the first time.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💧</div>
+      <div class="service-name">Clogged Drains</div>
+      <div class="service-desc">Kitchen sinks, laundry, bathroom — clogged pipes cleared fast with no mess left behind.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Pressure &amp; Flow Issues</div>
+      <div class="service-desc">Low pressure, inconsistent flow — Miguel will troubleshoot and fix it properly.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚽</div>
+      <div class="service-name">Toilet Repairs &amp; Installs</div>
+      <div class="service-desc">Repair, replacement, or full install — quick turnaround, no mess.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏗️</div>
+      <div class="service-name">Bathroom Renovations</div>
+      <div class="service-desc">Full plumbing for bathroom renos, new builds, and fixture upgrades.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🆘</div>
+      <div class="service-name">Emergency Plumbing</div>
+      <div class="service-desc">Pipe burst at 5am? We respond fast — even early morning calls are no problem.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<div class="reviews-band" id="reviews">
+  <div class="reviews-inner">
+    <div class="reveal">
+      <div class="section-label">What People Say</div>
+      <h2>119 Reviews.<br><span>4.9 Stars.</span></h2>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Had to call early morning when a pipe broke in our bathroom. Miguel was great to deal with. Quick response, good quality work, affordable. Will definitely contact again!"</div>
+        <div class="review-author">— Emily B., Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"After my pipes froze during the last cold snap, the guys were here and worked late to get my water back on! Definitely recommend them and will use them again!"</div>
+        <div class="review-author">— Joel R., Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Quality work, great communication, and fair pricing. Miguel came the next day, immediately started troubleshooting and had a fix ready. Really great team."</div>
+        <div class="review-author">— Anthony P., Google Review</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-wrap">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80" alt="Plumbco plumbing work Moncton" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="reveal">
+      <div class="section-label">About Us</div>
+      <h2>Moncton's<br><span>Go-To</span> Plumber</h2>
+      <p>Plumbco Plumbing is a locally-owned plumbing company serving Greater Moncton. Led by Miguel, our team is known for fast response times, honest communication, and quality work at fair prices — every single job.</p>
+      <p>Whether it's a burst pipe at 6am, a clogged drain, or a full bathroom renovation, we show up, we fix it, and we leave things better than we found them.</p>
+      <div class="about-detail">
+        <strong>Address</strong>
+        <p>Mitchner Ave, Moncton, NB E1C 7N6</p>
+      </div>
+      <div class="about-detail" style="margin-top:12px;">
+        <strong>Phone</strong>
+        <p><a href="tel:5069626355" style="color:var(--dark);text-decoration:none;">(506) 962-6355</a></p>
+      </div>
+      <div class="about-detail" style="margin-top:12px;">
+        <strong>Hours</strong>
+        <p>Mon – Fri: 6am – late &nbsp;·&nbsp; Sat – Sun: Available for emergencies</p>
+      </div>
+      <div style="margin-top:32px;">
+        <a href="tel:5069626355" class="btn-primary">📞 Call (506) 962-6355</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band">
+  <h2>Need a Plumber Today?</h2>
+  <p>Fast response, fair pricing, quality work — call Miguel and his team now.</p>
+  <a href="tel:5069626355" class="btn-white">📞 Call (506) 962-6355</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Plumb<span>co</span></div>
+      <p class="footer-desc">Licensed plumbing in Moncton NB. Fast response, fair pricing, quality work. 4.9 stars, 119 reviews.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <p>Mon – Fri: 6am – late</p>
+      <p>Sat – Sun: Emergencies</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Mitchner Ave, Moncton NB</p>
+      <a href="tel:5069626355">(506) 962-6355</a>
+      <a href="https://maps.google.com/?q=Mitchner+Ave+Moncton+NB" target="_blank" rel="noopener">Get Directions ↗</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Plumbco Plumbing. All rights reserved.</span>
+    <div><a href="#services">Services</a><a href="#about">About</a></div>
+  </div>
+</footer>
+
+<script>
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>
